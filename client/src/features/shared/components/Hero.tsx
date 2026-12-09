@@ -154,24 +154,24 @@ const QUOTES = [
   },
 ];
 
-const AUDIENCE_LABELS: Record<string, { label: string; color: string; bg: string; border: string }> = {
+const AUDIENCE_LABELS: Record<string, { label: string; pillClass: string; dotClass: string; textClass: string }> = {
   brands: {
     label: "For Brands",
-    color: "#fbbf24",
-    bg: "rgba(251,191,36,0.1)",
-    border: "rgba(251,191,36,0.3)",
+    pillClass: "bg-amber-500/12 border-amber-700/30 dark:bg-[rgba(251,191,36,0.1)] dark:border-[rgba(251,191,36,0.3)]",
+    dotClass: "bg-amber-700 dark:bg-[#fbbf24]",
+    textClass: "text-amber-800 dark:text-[#fbbf24]",
   },
   creators: {
     label: "For Creators",
-    color: "#a78bfa",
-    bg: "rgba(167,139,250,0.1)",
-    border: "rgba(167,139,250,0.3)",
+    pillClass: "bg-[#6A0D7D]/10 border-[#6A0D7D]/30 dark:bg-[rgba(167,139,250,0.1)] dark:border-[rgba(167,139,250,0.3)]",
+    dotClass: "bg-[#6A0D7D] dark:bg-[#a78bfa]",
+    textClass: "text-[#6A0D7D] dark:text-[#a78bfa]",
   },
   both: {
     label: "Brands & Creators",
-    color: "#6ee7b7",
-    bg: "rgba(110,231,183,0.08)",
-    border: "rgba(110,231,183,0.25)",
+    pillClass: "bg-[#1B8565]/10 border-[#1B8565]/30 dark:bg-[rgba(110,231,183,0.08)] dark:border-[rgba(110,231,183,0.25)]",
+    dotClass: "bg-[#1B8565] dark:bg-[#6ee7b7]",
+    textClass: "text-[#146C52] dark:text-[#6ee7b7]",
   },
 };
 
@@ -232,7 +232,7 @@ const Stat: React.FC<{ value: string; label: string }> = ({ value, label }) => (
         fontFamily: "'Cormorant Garamond', serif",
         fontSize: "2.1rem",
         fontWeight: 700,
-        color: "#fff",
+        color: "var(--foreground)",
         lineHeight: 1,
       }}
     >
@@ -242,7 +242,7 @@ const Stat: React.FC<{ value: string; label: string }> = ({ value, label }) => (
       style={{
         fontFamily: "'Outfit', sans-serif",
         fontSize: "0.72rem",
-        color: "rgba(255,255,255,0.42)",
+        color: "var(--muted-foreground)",
         letterSpacing: "0.09em",
         textTransform: "uppercase",
         marginTop: 5,
@@ -349,50 +349,19 @@ useEffect(() => {
       >
         {/* Audience badge */}
         <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            background: audience.bg,
-            border: `1px solid ${audience.border}`,
-            borderRadius: 999,
-            padding: "6px 14px 6px 10px",
-            marginBottom: "2rem",
-            backdropFilter: "blur(8px)",
-            transition: "background 0.4s, border-color 0.4s",
-          }}
+          className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 pl-2.5 mb-8 backdrop-blur-sm transition-colors duration-400 ${audience.pillClass}`}
         >
           {/* Live dot */}
           <span style={{ position: "relative", width: 10, height: 10, display: "flex", flexShrink: 0 }}>
             <span
-              className="dot-ping-ring"
-              style={{
-                position: "absolute",
-                inset: 0,
-                borderRadius: "50%",
-                background: audience.color,
-                opacity: 0.4,
-              }}
+              className={`dot-ping-ring absolute inset-0 rounded-full opacity-40 ${audience.dotClass}`}
             />
             <span
-              style={{
-                position: "absolute",
-                inset: 2,
-                borderRadius: "50%",
-                background: audience.color,
-              }}
+              className={`absolute inset-0.5 rounded-full ${audience.dotClass}`}
             />
           </span>
           <span
-            style={{
-              fontFamily: "'DM Mono', monospace",
-              fontSize: "0.68rem",
-              color: audience.color,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              fontWeight: 500,
-              transition: "color 0.4s",
-            }}
+            className={`font-['DM_Mono'] text-[0.68rem] tracking-[0.1em] uppercase font-medium transition-colors duration-400 ${audience.textClass}`}
           >
             {audience.label}
           </span>
@@ -404,7 +373,7 @@ useEffect(() => {
             fontFamily: "'Cormorant Garamond', serif",
             fontSize: "clamp(2.8rem, 4.2vw, 4.4rem)",
             fontWeight: 700,
-            color: "#ffffff",
+            color: "var(--foreground)",
             lineHeight: 1.05,
             letterSpacing: "-0.015em",
        minHeight: "4.2em",
@@ -421,7 +390,7 @@ marginBottom: "1rem",
             style={{
               fontFamily: "'Outfit', sans-serif",
               fontSize: "1.05rem",
-              color: "rgba(255,255,255,0.5)",
+              color: "var(--muted-foreground)",
               lineHeight: 1.72,
               fontWeight: 300,
               margin: 0,
@@ -475,23 +444,23 @@ marginBottom: "1rem",
               fontWeight: 500,
               padding: "0.9rem 2.1rem",
               borderRadius: 999,
-              border: "1px solid rgba(167,139,250,0.3)",
-              background: "rgba(167,139,250,0.06)",
-              color: "rgba(255,255,255,0.75)",
+              border: "1px solid var(--border)",
+              background: "color-mix(in srgb, var(--primary) 8%, transparent)",
+              color: "var(--foreground)",
               cursor: "pointer",
               letterSpacing: "0.025em",
               backdropFilter: "blur(8px)",
               transition: "border-color 0.15s, color 0.15s, background 0.15s",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "rgba(167,139,250,0.7)";
-              e.currentTarget.style.color = "#fff";
-              e.currentTarget.style.background = "rgba(167,139,250,0.12)";
+              e.currentTarget.style.borderColor = "#6A0D7D";
+              e.currentTarget.style.color = "var(--foreground)";
+              e.currentTarget.style.background = "rgba(106,13,125,0.12)";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "rgba(167,139,250,0.3)";
-              e.currentTarget.style.color = "rgba(255,255,255,0.75)";
-              e.currentTarget.style.background = "rgba(167,139,250,0.06)";
+              e.currentTarget.style.borderColor = "var(--border)";
+              e.currentTarget.style.color = "var(--foreground)";
+              e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 8%, transparent)";
             }}
           >
             Join as Creator ↗
@@ -506,15 +475,15 @@ marginBottom: "1rem",
             gap: "2rem",
             marginTop: "3rem",
             paddingTop: "2rem",
-            borderTop: "1px solid rgba(255,255,255,0.07)",
+            borderTop: "1px solid var(--border)",
           }}
         >
           <Stat value="10K+" label="Brands & Creators" />
-          <div style={{ width: 1, background: "rgba(255,255,255,0.08)", alignSelf: "stretch" }} />
+          <div style={{ width: 1, background: "var(--border)", alignSelf: "stretch" }} />
           <Stat value="$4M+" label="Deals facilitated" />
-          <div style={{ width: 1, background: "rgba(255,255,255,0.08)", alignSelf: "stretch" }} />
+          <div style={{ width: 1, background: "var(--border)", alignSelf: "stretch" }} />
           <Stat value="98%" label="Match accuracy" />
-          <div style={{ width: 1, background: "rgba(255,255,255,0.08)", alignSelf: "stretch" }} />
+          <div style={{ width: 1, background: "var(--border)", alignSelf: "stretch" }} />
           <Stat value="150+" label="Niches covered" />
         </div>
 
@@ -552,7 +521,7 @@ marginBottom: "1rem",
                 background:
                   i === quoteIndex
                     ? "linear-gradient(90deg, #7c3aed, #6366f1)"
-                    : "rgba(255,255,255,0.2)",
+                    : "var(--border)",
                 cursor: "pointer",
                 padding: 0,
                 transition: "width 0.4s cubic-bezier(0.22,1,0.36,1), background 0.3s",

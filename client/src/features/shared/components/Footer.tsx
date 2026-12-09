@@ -1,5 +1,5 @@
 // Footer.tsx — Premium minimal footer
-// Darker palette: #050505 background, accent #6A0D7D used sparingly
+// Uses CSS custom properties for Light/Dark theme support
 // Same typography: Cormorant Garamond, Outfit, DM Mono
 
 import React, { useEffect } from 'react'
@@ -11,31 +11,46 @@ const FOOTER_STYLES = `
     font-family:     'Outfit', sans-serif;
     font-size:       0.82rem;
     font-weight:     400;
-    color:           rgba(255,255,255,0.35);
+    color:           var(--muted-foreground);
     text-decoration: none;
     transition:      color 0.2s;
     display:         inline-block;
   }
-  .footer-link:hover { color: rgba(255,255,255,0.7); }
+  .footer-link:hover { color: var(--foreground); }
 
   .footer-social {
     width:           34px;
     height:          34px;
     border-radius:   50%;
-    border:          1px solid rgba(255,255,255,0.1);
+    border:          1px solid var(--border);
     background:      transparent;
     display:         flex;
     align-items:     center;
     justify-content: center;
     text-decoration: none;
-    color:           rgba(255,255,255,0.35);
+    color:           var(--muted-foreground);
     transition:      border-color 0.2s, color 0.2s, background 0.2s;
     cursor:          pointer;
   }
   .footer-social:hover {
     border-color: rgba(106,13,125,0.5);
     background:   rgba(106,13,125,0.1);
-    color:        rgba(167,139,250,0.8);
+    color:        #6A0D7D;
+  }
+  .dark .footer-social:hover {
+    color:        rgba(167,139,250,0.9);
+  }
+  .footer-brand-text {
+    background:              linear-gradient(135deg, #111827 0%, #6A0D7D 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip:         text;
+  }
+  .dark .footer-brand-text {
+    background:              linear-gradient(135deg, rgba(167,139,250,0.9) 0%, #6A0D7D 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip:         text;
   }
 `
 
@@ -105,8 +120,8 @@ const Footer: React.FC = () => {
       id="footer"
       style={{
         position:  'relative',
-        background:'#050505',
-        borderTop: '1px solid rgba(255,255,255,0.07)',
+        background:'var(--background)',
+        borderTop: '1px solid var(--border)',
       }}
     >
       {/* Top gradient line */}
@@ -138,23 +153,22 @@ const Footer: React.FC = () => {
           {/* Brand col */}
           <div>
             <a href="/" style={{ textDecoration: 'none', display: 'inline-block', marginBottom: '0.85rem' }}>
-              <span style={{
-                fontFamily:          "'Cormorant Garamond', serif",
-                fontSize:            '1.6rem',
-                fontWeight:          700,
-                letterSpacing:       '-0.02em',
-                background:          'linear-gradient(135deg, rgba(167,139,250,0.9) 0%, #6A0D7D 100%)',
-                WebkitBackgroundClip:'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip:      'text',
-              }}>
+              <span
+                className="footer-brand-text"
+                style={{
+                  fontFamily:    "'Cormorant Garamond', serif",
+                  fontSize:      '1.6rem',
+                  fontWeight:    700,
+                  letterSpacing: '-0.02em',
+                }}
+              >
                 Influnite
               </span>
             </a>
             <p style={{
               fontFamily: "'Outfit', sans-serif",
               fontSize:   '0.82rem',
-              color:      'rgba(255,255,255,0.3)',
+              color:      'var(--muted-foreground)',
               lineHeight: 1.7,
               fontWeight: 300,
               marginBottom:'1.25rem',
@@ -176,11 +190,12 @@ const Footer: React.FC = () => {
               <h4 style={{
                 fontFamily:    "'DM Mono', monospace",
                 fontSize:      '0.58rem',
-                color:         'rgba(255,255,255,0.22)',
+                color:         'var(--muted-foreground)',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 marginBottom:  '1rem',
                 fontWeight:    500,
+                opacity:       0.9,
               }}>
                 {col.heading}
               </h4>
@@ -201,15 +216,16 @@ const Footer: React.FC = () => {
           alignItems:     'center',
           justifyContent: 'space-between',
           paddingTop:     '1.5rem',
-          borderTop:      '1px solid rgba(255,255,255,0.05)',
+          borderTop:      '1px solid var(--border)',
           flexWrap:       'wrap',
           gap:            '0.75rem',
         }}>
           <span style={{
             fontFamily:    "'DM Mono', monospace",
             fontSize:      '0.62rem',
-            color:         'rgba(255,255,255,0.18)',
+            color:         'var(--muted-foreground)',
             letterSpacing: '0.05em',
+            opacity:       0.85,
           }}>
             © {new Date().getFullYear()} Influnite — All rights reserved
           </span>
@@ -221,13 +237,14 @@ const Footer: React.FC = () => {
                 style={{
                   fontFamily:    "'DM Mono', monospace",
                   fontSize:      '0.58rem',
-                  color:         'rgba(255,255,255,0.18)',
+                  color:         'var(--muted-foreground)',
                   textDecoration:'none',
                   letterSpacing: '0.04em',
-                  transition:    'color 0.2s',
+                  transition:    'opacity 0.2s',
+                  opacity:       0.85,
                 }}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.45)'}
-                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.18)'}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.opacity = '1'}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.opacity = '0.85'}
               >
                 {label}
               </a>

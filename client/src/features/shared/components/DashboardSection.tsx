@@ -20,6 +20,8 @@ const tabs: { id: Tab; label: string }[] = [
   { id: 'creator', label: 'Creator Dashboard' },
 ]
 
+// BrowserShell, Metric, BrandDashboard, and CreatorDashboard are product mockups — intentionally dark in both modes
+
 const BrowserShell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="overflow-hidden border border-white/10 bg-[#080808] shadow-[0_34px_90px_rgba(0,0,0,0.65)]">
     <div className="flex h-11 items-center gap-2 border-b border-white/8 bg-[#161616] px-4">
@@ -162,7 +164,7 @@ const DashboardSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<Tab>('brand')
 
   return (
-    <section id="dashboard" className="relative bg-[#111111]/92 px-6 py-24 sm:py-32">
+    <section id="dashboard" className="relative bg-muted/92 dark:bg-[#111111]/92 px-6 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -172,15 +174,15 @@ const DashboardSection: React.FC = () => {
           className="mb-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end"
         >
           <div className="max-w-3xl">
-            <p className="mb-5 font-['DM_Mono'] text-[0.68rem] uppercase tracking-[0.18em] text-white/30">
+            <p className="mb-5 font-['DM_Mono'] text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">
               Explore the platform
             </p>
-            <h2 className="font-['Cormorant_Garamond'] text-5xl font-bold leading-none text-white sm:text-6xl">
+            <h2 className="font-['Cormorant_Garamond'] text-5xl font-bold leading-none text-foreground sm:text-6xl">
               One marketplace. Two workspaces.
             </h2>
           </div>
 
-          <div className="flex w-full gap-2 border border-white/10 bg-[#080808] p-1 sm:w-fit">
+          <div className="flex w-full gap-2 border border-border bg-card dark:bg-[#080808] p-1 sm:w-fit">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
@@ -188,7 +190,7 @@ const DashboardSection: React.FC = () => {
                 className={`flex-1 px-4 py-2.5 font-['Outfit'] text-sm font-medium transition sm:flex-none ${
                   activeTab === tab.id
                     ? 'bg-[#6A0D7D] text-white shadow-[0_0_24px_rgba(106,13,125,0.25)]'
-                    : 'text-white/48 hover:bg-[#161616] hover:text-white'
+                    : 'text-muted-foreground hover:bg-muted dark:hover:bg-[#161616] hover:text-foreground'
                 }`}
               >
                 {tab.label}

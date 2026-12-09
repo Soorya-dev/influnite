@@ -3,16 +3,20 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
 import { GoogleOAuthProvider } from "@react-oauth/google";
-const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+import { ThemeProvider } from "./providers/theme-provider";
+import { initializeTheme } from "./theme/theme-utils";
 
-document.documentElement.classList.add("dark");
+// Initialize theme immediately on script execution to prevent FOUC
+initializeTheme();
+
+const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <GoogleOAuthProvider clientId={CLIENT_ID}>
-      <App />
+      <ThemeProvider defaultTheme="system">
+        <App />
+      </ThemeProvider>
     </GoogleOAuthProvider>
   </StrictMode>,
 );
-console.log(import.meta.env.VITE_GOOGLE_CLIENT_ID);
-console.log(import.meta.env);

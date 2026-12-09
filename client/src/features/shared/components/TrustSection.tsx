@@ -30,10 +30,10 @@ const TrustSection: React.FC = () => (
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="mb-14 max-w-3xl"
       >
-        <p className="mb-5 font-['DM_Mono'] text-[0.68rem] uppercase tracking-[0.18em] text-white/30">
+        <p className="mb-5 font-['DM_Mono'] text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">
           Built on trust
         </p>
-        <h2 className="font-['Cormorant_Garamond'] text-5xl font-bold leading-none text-white sm:text-6xl">
+        <h2 className="font-['Cormorant_Garamond'] text-5xl font-bold leading-none text-foreground sm:text-6xl">
           The platform only works if both sides feel protected.
         </h2>
       </motion.div>
@@ -49,20 +49,20 @@ const TrustSection: React.FC = () => (
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="min-h-80 border border-white/8 bg-[#111111] p-8 transition hover:border-[#6A0D7D]/40"
+              className="min-h-80 border border-border dark:border-white/8 bg-card dark:bg-[#111111] p-8 transition hover:border-[#6A0D7D]/40"
             >
               <div className="mb-14 flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center bg-[#161616] text-white/65 ring-1 ring-white/10">
+                <div className="flex h-12 w-12 items-center justify-center bg-muted dark:bg-[#161616] text-muted-foreground ring-1 ring-border dark:ring-white/10">
                   <Icon size={23} strokeWidth={1.6} />
                 </div>
-                <span className="font-['Cormorant_Garamond'] text-6xl font-bold leading-none text-white/[0.04]">
+                <span className="font-['Cormorant_Garamond'] text-6xl font-bold leading-none text-foreground/[0.04] dark:text-white/[0.04]">
                   0{index + 1}
                 </span>
               </div>
-              <h3 className="font-['Cormorant_Garamond'] text-3xl font-bold leading-tight text-white">
+              <h3 className="font-['Cormorant_Garamond'] text-3xl font-bold leading-tight text-foreground">
                 {card.title}
               </h3>
-              <p className="mt-6 font-['Outfit'] text-base font-light leading-7 text-white/42">
+              <p className="mt-6 font-['Outfit'] text-base font-light leading-7 text-muted-foreground">
                 {card.body}
               </p>
             </motion.article>
