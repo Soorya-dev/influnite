@@ -33,9 +33,9 @@ const ProblemList: React.FC<{ title: string; items: string[]; align?: 'left' | '
 }) => (
   <motion.div
     variants={fadeUp}
-    className="border-t border-white/10 pt-8"
+    className="border-t border-border pt-8"
   >
-    <p className="mb-8 font-['DM_Mono'] text-[0.68rem] uppercase tracking-[0.18em] text-white/30">
+    <p className="mb-8 font-['DM_Mono'] text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">
       {title}
     </p>
     <div className="space-y-5">
@@ -45,7 +45,7 @@ const ProblemList: React.FC<{ title: string; items: string[]; align?: 'left' | '
           className={`flex items-center gap-4 ${align === 'right' ? 'lg:flex-row-reverse lg:text-right' : ''}`}
         >
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#6A0D7D] shadow-[0_0_18px_rgba(106,13,125,0.75)]" />
-          <span className="font-['Outfit'] text-lg text-white/72 sm:text-xl">{item}</span>
+          <span className="font-['Outfit'] text-lg text-foreground/72 dark:text-white/72 sm:text-xl">{item}</span>
         </div>
       ))}
     </div>
@@ -64,17 +64,17 @@ const ChaosSection: React.FC = () => (
           className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end"
         >
           <motion.div variants={fadeUp}>
-            <p className="mb-5 font-['DM_Mono'] text-[0.68rem] uppercase tracking-[0.18em] text-white/30">
+            <p className="mb-5 font-['DM_Mono'] text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">
               Marketing has changed
             </p>
-            <h2 className="font-['Cormorant_Garamond'] text-5xl font-bold leading-[0.98] text-white sm:text-6xl lg:text-7xl">
+            <h2 className="font-['Cormorant_Garamond'] text-5xl font-bold leading-[0.98] text-foreground sm:text-6xl lg:text-7xl">
               People do not discover brands the way they used to.
             </h2>
           </motion.div>
 
           <motion.p
             variants={fadeUp}
-            className="max-w-2xl font-['Outfit'] text-lg font-light leading-8 text-white/48 sm:text-xl"
+            className="max-w-2xl font-['Outfit'] text-lg font-light leading-8 text-muted-foreground sm:text-xl"
           >
             For a long time, marketing meant buying space: a newspaper column, a TV slot, a billboard on a busy road. Today, people discover products through creators they already watch on Instagram and YouTube. That shift is simple, but it changes the whole working relationship.
           </motion.p>
@@ -91,23 +91,23 @@ const ChaosSection: React.FC = () => (
             <motion.div
               key={era.label}
               variants={fadeUp}
-              className="min-h-64 border border-white/8 bg-[#111111] p-7"
+              className="min-h-64 border border-border bg-card dark:bg-[#111111] p-7"
             >
-              <p className="font-['DM_Mono'] text-[0.62rem] uppercase tracking-[0.18em] text-white/24">
+              <p className="font-['DM_Mono'] text-[0.62rem] uppercase tracking-[0.18em] text-muted-foreground">
                 {era.label}
               </p>
-              <div className="my-10 h-px w-full bg-white/8" />
-              <h3 className="max-w-xs font-['Cormorant_Garamond'] text-3xl font-bold leading-tight text-white">
+              <div className="my-10 h-px w-full bg-border" />
+              <h3 className="max-w-xs font-['Cormorant_Garamond'] text-3xl font-bold leading-tight text-foreground">
                 {era.title}
               </h3>
-              <p className="mt-5 font-['Outfit'] text-sm font-light leading-6 text-white/42">{era.detail}</p>
+              <p className="mt-5 font-['Outfit'] text-sm font-light leading-6 text-muted-foreground">{era.detail}</p>
             </motion.div>
           ))}
         </motion.div>
       </div>
     </section>
 
-    <section className="relative bg-[#111111]/92 px-6 py-24 sm:py-32">
+    <section className="relative bg-muted/92 dark:bg-[#111111]/92 px-6 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial="hidden"
@@ -116,10 +116,10 @@ const ChaosSection: React.FC = () => (
           transition={{ staggerChildren: 0.14 }}
         >
           <motion.div variants={fadeUp} className="mb-16 max-w-3xl">
-            <p className="mb-5 font-['DM_Mono'] text-[0.68rem] uppercase tracking-[0.18em] text-white/30">
+            <p className="mb-5 font-['DM_Mono'] text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">
               Two different problems
             </p>
-            <h2 className="font-['Cormorant_Garamond'] text-5xl font-bold leading-none text-white sm:text-6xl">
+            <h2 className="font-['Cormorant_Garamond'] text-5xl font-bold leading-none text-foreground sm:text-6xl">
               Brands and creators are trying to meet, but the work gets messy in the middle.
             </h2>
           </motion.div>
@@ -133,10 +133,10 @@ const ChaosSection: React.FC = () => (
             variants={fadeUp}
             className="mt-20 border-l-2 border-[#6A0D7D] pl-6"
           >
-            <p className="font-['Cormorant_Garamond'] text-4xl font-bold leading-tight text-white sm:text-5xl">
+            <p className="font-['Cormorant_Garamond'] text-4xl font-bold leading-tight text-foreground sm:text-5xl">
               Different problems.
               <br />
-              <span className="text-white/45">One platform.</span>
+              <span className="text-muted-foreground">One platform.</span>
             </p>
           </motion.div>
         </motion.div>

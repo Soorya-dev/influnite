@@ -7,8 +7,11 @@
 //   • Hero-identical CTA buttons (filled + ghost)
 //   • Animated underline hover on nav links
 //   • Mobile hamburger with slide-down menu
+//   • Integrated Magic UI Animated Theme Toggler
 
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { AnimatedThemeToggler } from "../../../components/ui/animated-theme-toggler";
 
 const NAVBAR_STYLES = `
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
@@ -32,7 +35,7 @@ const NAVBAR_STYLES = `
     font-family: 'Outfit', sans-serif;
     font-size: 0.88rem;
     font-weight: 400;
-    color: rgba(255,255,255,0.55);
+    color: var(--muted-foreground);
     text-decoration: none;
     letter-spacing: 0.02em;
     transition: color 0.2s cubic-bezier(0.22,1,0.36,1);
@@ -51,7 +54,7 @@ const NAVBAR_STYLES = `
     transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
   }
   .nav-link:hover {
-    color: rgba(255,255,255,0.92);
+    color: var(--foreground);
   }
   .nav-link:hover::after {
     transform: scaleX(1);
@@ -65,7 +68,7 @@ const NAVBAR_STYLES = `
     display: block;
     width: 22px;
     height: 1.5px;
-    background: rgba(255,255,255,0.7);
+    background: var(--foreground);
     transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), opacity 0.3s;
     transform-origin: center;
   }
@@ -106,12 +109,12 @@ const Navbar: React.FC = () => {
   }, []);
 
   const navBg = scrolled
-    ? "rgba(8,8,8,0.92)"
-    : "rgba(8,8,8,0.0)";
+    ? "color-mix(in srgb, var(--background) 88%, transparent)"
+    : "transparent";
 
   const navBorder = scrolled
-    ? "rgba(255,255,255,0.08)"
-    : "rgba(255,255,255,0.0)";
+    ? "var(--border)"
+    : "transparent";
 
   return (
     <header
@@ -126,7 +129,7 @@ const Navbar: React.FC = () => {
         backdropFilter:  scrolled ? "blur(14px)" : "none",
         borderBottom:    `1px solid ${navBorder}`,
         transition:      "background 0.4s cubic-bezier(0.22,1,0.36,1), border-color 0.4s cubic-bezier(0.22,1,0.36,1), backdrop-filter 0.4s",
-        boxShadow:       scrolled ? "0 4px 32px rgba(0,0,0,0.4)" : "none",
+        boxShadow:       scrolled ? "0 4px 24px rgba(0,0,0,0.08)" : "none",
       }}
     >
       <div
@@ -153,26 +156,14 @@ const Navbar: React.FC = () => {
               fontSize:        "1.65rem",
               fontWeight:      700,
               letterSpacing:   "-0.02em",
-              color:           "#ffffff",
+              color:           "var(--foreground)",
             }}
           >
             Influnite
           </span>
           {/* Beta pill */}
           <span
-            style={{
-              marginLeft:      8,
-              fontFamily:      "'DM Mono', monospace",
-              fontSize:        "0.56rem",
-              color:           "#a78bfa",
-              background:      "rgba(167,139,250,0.1)",
-              border:          "1px solid rgba(167,139,250,0.3)",
-              borderRadius:    999,
-              padding:         "2px 7px",
-              letterSpacing:   "0.1em",
-              textTransform:   "uppercase",
-              verticalAlign:   "middle",
-            }}
+            className="ml-2 font-['DM_Mono'] text-[0.56rem] text-[#6A0D7D] bg-[#6A0D7D]/10 border border-[#6A0D7D]/25 dark:text-[#a78bfa] dark:bg-[rgba(167,139,250,0.1)] dark:border-[rgba(167,139,250,0.3)] rounded-full px-[7px] py-[2px] tracking-[0.1em] uppercase align-middle"
           >
             beta
           </span>
@@ -196,7 +187,7 @@ const Navbar: React.FC = () => {
           ))}
         </nav>
 
-        {/* ── Desktop CTAs ───────────────────────────────────────────── */}
+        {/* ── Desktop CTAs & Theme Toggler ───────────────────────────── */}
         <div
           style={{
             display:    "flex",
@@ -206,38 +197,45 @@ const Navbar: React.FC = () => {
           }}
           className="desktop-ctas"
         >
+          {/* Magic UI Animated Theme Toggler */}
+          <AnimatedThemeToggler className="h-9 w-9 rounded-full border-border bg-background/50 backdrop-blur-sm" />
+
           {/* Ghost Sign In */}
-          <button
+          <Link
+            to="/influencer/login"
             style={{
               fontFamily:    "'Outfit', sans-serif",
               fontSize:      "0.85rem",
               fontWeight:    500,
               padding:       "0.55rem 1.4rem",
               borderRadius:  999,
-              border:        "1px solid rgba(167,139,250,0.25)",
-              background:    "rgba(167,139,250,0.05)",
-              color:         "rgba(255,255,255,0.65)",
+              border:        "1px solid var(--border)",
+              background:    "color-mix(in srgb, var(--primary) 8%, transparent)",
+              color:         "var(--foreground)",
               cursor:        "pointer",
               letterSpacing: "0.02em",
               backdropFilter:"blur(8px)",
+              textDecoration:"none",
+              display:       "inline-block",
               transition:    "border-color 0.2s, color 0.2s, background 0.2s",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "rgba(167,139,250,0.6)";
-              e.currentTarget.style.color       = "#fff";
-              e.currentTarget.style.background  = "rgba(167,139,250,0.1)";
+              e.currentTarget.style.borderColor = "#6A0D7D";
+              e.currentTarget.style.color       = "var(--foreground)";
+              e.currentTarget.style.background  = "rgba(106,13,125,0.12)";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "rgba(167,139,250,0.25)";
-              e.currentTarget.style.color       = "rgba(255,255,255,0.65)";
-              e.currentTarget.style.background  = "rgba(167,139,250,0.05)";
+              e.currentTarget.style.borderColor = "var(--border)";
+              e.currentTarget.style.color       = "var(--foreground)";
+              e.currentTarget.style.background  = "color-mix(in srgb, var(--primary) 8%, transparent)";
             }}
           >
             Sign In
-          </button>
+          </Link>
 
           {/* Filled Get Started */}
-          <button
+          <Link
+            to="/influencer/register"
             style={{
               fontFamily:    "'Outfit', sans-serif",
               fontSize:      "0.85rem",
@@ -249,43 +247,56 @@ const Navbar: React.FC = () => {
               color:         "#fff",
               cursor:        "pointer",
               letterSpacing: "0.025em",
-              boxShadow:     "0 0 0 1px rgba(124,58,237,0.4), 0 6px 20px rgba(79,46,220,0.4)",
+              textDecoration:"none",
+              display:       "inline-block",
+              boxShadow:     "0 0 0 1px rgba(106,13,125,0.4), 0 6px 20px rgba(106,13,125,0.35)",
               transition:    "transform 0.15s cubic-bezier(0.22,1,0.36,1), box-shadow 0.15s",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform  = "translateY(-1px)";
-              e.currentTarget.style.boxShadow  = "0 0 0 1px rgba(124,58,237,0.6), 0 10px 28px rgba(79,46,220,0.55)";
+              e.currentTarget.style.boxShadow  = "0 0 0 1px rgba(106,13,125,0.6), 0 10px 28px rgba(106,13,125,0.5)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform  = "";
-              e.currentTarget.style.boxShadow  = "0 0 0 1px rgba(124,58,237,0.4), 0 6px 20px rgba(79,46,220,0.4)";
+              e.currentTarget.style.boxShadow  = "0 0 0 1px rgba(106,13,125,0.4), 0 6px 20px rgba(106,13,125,0.35)";
             }}
           >
             Get Started →
-          </button>
+          </Link>
         </div>
 
-        {/* ── Hamburger (mobile) ─────────────────────────────────────── */}
-        <button
-          className={mobileOpen ? "hamburger-open" : ""}
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Toggle menu"
+        {/* ── Mobile Controls (Hamburger + Theme Toggle) ─────────────── */}
+        <div
+          id="nav-mobile-controls"
           style={{
             display:        "none",
-            flexDirection:  "column",
-            gap:            4.5,
-            background:     "none",
-            border:         "none",
-            cursor:         "pointer",
-            padding:        8,
-            borderRadius:   8,
+            alignItems:     "center",
+            gap:            "0.5rem",
           }}
-          id="nav-hamburger"
         >
-          <span className="hamburger-line" />
-          <span className="hamburger-line" />
-          <span className="hamburger-line" />
-        </button>
+          <AnimatedThemeToggler className="h-8 w-8 rounded-full border-border bg-background/50 backdrop-blur-sm" />
+
+          <button
+            className={mobileOpen ? "hamburger-open" : ""}
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label="Toggle menu"
+            style={{
+              display:        "flex",
+              flexDirection:  "column",
+              gap:            4.5,
+              background:     "none",
+              border:         "none",
+              cursor:         "pointer",
+              padding:        8,
+              borderRadius:   8,
+            }}
+            id="nav-hamburger"
+          >
+            <span className="hamburger-line" />
+            <span className="hamburger-line" />
+            <span className="hamburger-line" />
+          </button>
+        </div>
       </div>
 
       {/* ── Mobile menu ─────────────────────────────────────────────── */}
@@ -293,9 +304,9 @@ const Navbar: React.FC = () => {
         <div
           className="mobile-menu"
           style={{
-            background:    "rgba(8,8,8,0.98)",
+            background:    "color-mix(in srgb, var(--card) 95%, transparent)",
             backdropFilter:"blur(14px)",
-            borderTop:     "1px solid rgba(255,255,255,0.08)",
+            borderTop:     "1px solid var(--border)",
             padding:       "1.5rem 2rem 2rem",
           }}
         >
@@ -320,23 +331,30 @@ const Navbar: React.FC = () => {
             ))}
           </nav>
           <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-            <button
+            <Link
+              to="/influencer/login"
+              onClick={() => setMobileOpen(false)}
               style={{
                 fontFamily:  "'Outfit', sans-serif",
                 fontSize:    "0.9rem",
                 fontWeight:  500,
                 padding:     "0.75rem",
                 borderRadius:999,
-                border:      "1px solid rgba(167,139,250,0.3)",
-                background:  "rgba(167,139,250,0.06)",
-                color:       "rgba(255,255,255,0.75)",
+                border:      "1px solid var(--border)",
+                background:  "color-mix(in srgb, var(--primary) 8%, transparent)",
+                color:       "var(--foreground)",
+                textAlign:   "center",
+                textDecoration:"none",
                 cursor:      "pointer",
                 width:       "100%",
+                boxSizing:   "border-box",
               }}
             >
               Sign In
-            </button>
-            <button
+            </Link>
+            <Link
+              to="/influencer/register"
+              onClick={() => setMobileOpen(false)}
               style={{
                 fontFamily:  "'Outfit', sans-serif",
                 fontSize:    "0.9rem",
@@ -346,13 +364,16 @@ const Navbar: React.FC = () => {
                 border:      "none",
                 background:  "#6A0D7D",
                 color:       "#fff",
+                textAlign:   "center",
+                textDecoration:"none",
                 cursor:      "pointer",
-                boxShadow:   "0 0 0 1px rgba(124,58,237,0.4), 0 6px 20px rgba(79,46,220,0.4)",
+                boxShadow:   "0 0 0 1px rgba(106,13,125,0.4), 0 6px 20px rgba(106,13,125,0.35)",
                 width:       "100%",
+                boxSizing:   "border-box",
               }}
             >
               Get Started →
-            </button>
+            </Link>
           </div>
         </div>
       )}
@@ -362,7 +383,7 @@ const Navbar: React.FC = () => {
         @media (max-width: 768px) {
           .desktop-nav  { display: none !important; }
           .desktop-ctas { display: none !important; }
-          #nav-hamburger { display: flex !important; }
+          #nav-mobile-controls { display: flex !important; }
         }
       `}</style>
     </header>

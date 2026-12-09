@@ -29,7 +29,7 @@ const FAQSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState(0)
 
   return (
-    <section id="faq" className="relative bg-[#111111]/92 px-6 py-24 sm:py-32">
+    <section id="faq" className="relative bg-muted/92 dark:bg-[#111111]/92 px-6 py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[0.75fr_1.25fr]">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -38,15 +38,15 @@ const FAQSection: React.FC = () => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="lg:sticky lg:top-28 lg:h-fit"
         >
-          <p className="mb-5 font-['DM_Mono'] text-[0.68rem] uppercase tracking-[0.18em] text-white/30">
+          <p className="mb-5 font-['DM_Mono'] text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">
             FAQ
           </p>
-          <h2 className="font-['Cormorant_Garamond'] text-5xl font-bold leading-none text-white sm:text-6xl">
+          <h2 className="font-['Cormorant_Garamond'] text-5xl font-bold leading-none text-foreground sm:text-6xl">
             A few things people ask before they start.
           </h2>
         </motion.div>
 
-        <div className="border-t border-white/10">
+        <div className="border-t border-border">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index
 
@@ -57,16 +57,16 @@ const FAQSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="border-b border-white/10"
+                className="border-b border-border"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? -1 : index)}
                   className="flex w-full items-center justify-between gap-6 py-6 text-left"
                 >
-                  <span className={`font-['Outfit'] text-lg font-medium leading-7 ${isOpen ? 'text-white' : 'text-white/68'}`}>
+                  <span className={`font-['Outfit'] text-lg font-medium leading-7 ${isOpen ? 'text-foreground' : 'text-foreground/68 dark:text-white/68'}`}>
                     {faq.q}
                   </span>
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${isOpen ? 'rotate-45 border-[#6A0D7D] bg-[#6A0D7D] text-white' : 'border-white/14 text-white/45'}`}>
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${isOpen ? 'rotate-45 border-[#6A0D7D] bg-[#6A0D7D] text-white' : 'border-border text-muted-foreground'}`}>
                     <Plus size={16} strokeWidth={1.8} />
                   </span>
                 </button>
@@ -79,7 +79,7 @@ const FAQSection: React.FC = () => {
                       transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-2xl pb-7 font-['Outfit'] text-base font-light leading-7 text-white/44">
+                      <p className="max-w-2xl pb-7 font-['Outfit'] text-base font-light leading-7 text-muted-foreground">
                         {faq.a}
                       </p>
                     </motion.div>
